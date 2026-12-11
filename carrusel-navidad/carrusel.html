@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;font-family:Montserrat,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px}
+.logo{position:absolute;display:flex;align-items:center;gap:14px;font-family:Pacifico,cursive;font-size:44px;z-index:5}
+.logo img{height:120px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.handle{position:absolute;right:36px;bottom:30px;font-size:34px;font-weight:500;z-index:5}
+/* luces */
+.lights{position:absolute;left:0;right:0;top:0;height:90px;z-index:3}
+.lights svg{position:absolute;inset:0}
+.bulb{position:absolute;width:14px;height:20px;border-radius:50% 50% 45% 45%;background:#ffe9a8;box-shadow:0 0 14px 6px rgba(255,214,120,.75)}
+/* adornos */
+.orn{position:absolute;border-radius:50%;z-index:4}
+.orn::before{content:"";position:absolute;left:50%;top:-14%;width:24%;height:16%;transform:translateX(-50%);background:linear-gradient(#e9c46a,#9a7420);border-radius:3px}
+.orn.red{background:radial-gradient(circle at 32% 30%,#fff 0 4%,#ff6b6b 9%,#d0101b 40%,#6b0008 100%)}
+.orn.gold{background:radial-gradient(circle at 32% 30%,#fff 0 4%,#ffe08a 9%,#d4a020 45%,#6b4d05 100%)}
+/* regalos */
+.gift{position:absolute;z-index:4}
+.gift .box{position:absolute;inset:22% 0 0 0;background:linear-gradient(135deg,#ff4b4b,#b5000f);border-radius:6px}
+.gift .lid{position:absolute;left:-5%;right:-5%;top:14%;height:16%;background:linear-gradient(135deg,#ff6060,#c40012);border-radius:6px}
+.gift .rv{position:absolute;left:44%;width:12%;top:14%;bottom:0;background:linear-gradient(90deg,#b8891c,#ffe08a,#b8891c)}
+.gift .rh{position:absolute;left:0;right:0;top:55%;height:10%;background:linear-gradient(#b8891c,#ffe08a,#b8891c)}
+.gift .bow{position:absolute;left:50%;top:0;width:60%;height:20%;transform:translateX(-50%)}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;bottom:0;width:48%;height:100%;border:10px solid #ffd666;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gift .bow::before{left:0;transform:rotate(-20deg)}.gift .bow::after{right:0;transform:rotate(20deg)}
+.blur{filter:blur(7px)}
+/* ===== SLIDE 1 ===== */
+.s1{background:radial-gradient(ellipse at 50% 35%,#e3141f 0%,#b80c15 55%,#7e0710 100%);color:#fff}
+.s1 .grid{position:absolute;inset:0;background:
+ linear-gradient(90deg,transparent 263px,rgba(0,0,0,.08) 263px 265px,transparent 265px) 0 0/1080px 100%,
+ linear-gradient(transparent 520px,rgba(0,0,0,.08) 520px 522px,transparent 522px)}
+.s1 .logo{top:45px;left:50%;transform:translateX(-50%);color:#fff}
+.s1 h1{position:absolute;top:255px;width:100%;text-align:center;line-height:1.08}
+.s1 h1 .a{font-weight:500;font-size:60px;letter-spacing:1px}
+.s1 h1 .b{font-weight:800;font-size:80px;display:block}
+.s1 .dots{position:absolute;left:195px;top:325px}
+.s1 .dots i{display:block;width:13px;height:13px;border-radius:50%;background:#ff4b55;margin-bottom:18px}
+.s1 .door-wrap{position:absolute;left:345px;top:560px;width:475px;height:520px}
+.s1 .window{position:absolute;inset:0;border-radius:18px;overflow:hidden;box-shadow:inset 0 10px 30px rgba(0,0,0,.6),0 0 0 6px #a50a13}
+.s1 .window img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.s1 .window .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 75%,rgba(0,0,0,.35))}
+.s1 .door{position:absolute;left:-170px;top:-10px;width:170px;height:560px;background:linear-gradient(90deg,#e9cfcf,#fff3f3 60%,#e8d3d3);border-radius:10px 0 0 10px;transform:perspective(900px) rotateY(0deg) skewY(4deg);box-shadow:-18px 20px 40px rgba(0,0,0,.35);z-index:2}
+.s1 .door::after{content:"";position:absolute;left:-28px;top:220px;width:60px;height:120px;border-radius:60px 0 0 60px;background:#f3e1e1;box-shadow:inset 6px 0 10px rgba(0,0,0,.1)}
+.s1 .door .edge{position:absolute;right:-14px;top:0;bottom:0;width:14px;background:#d21420}
+.s1 .num{position:absolute;right:40px;top:470px;font-size:210px;font-weight:900;color:rgba(255,255,255,.07)}
+.s1 p.sub{position:absolute;top:1140px;width:100%;text-align:center;font-size:36px;font-weight:400}
+.s1 p.sub b{font-weight:800}
+.s1 .handle{color:#fff}
+/* ===== SLIDE 2 & 3 ===== */
+.light{background:radial-gradient(ellipse at 50% 20%,#ffffff 0%,#eef1f5 55%,#d9dee6 100%);color:#16324f}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,230,170,.75),rgba(255,230,170,0) 70%)}
+.s2 h1{position:absolute;top:175px;width:100%;text-align:center;font-weight:800;font-size:90px;letter-spacing:-1px}
+.s2 h1 span,.s3 h1 span{color:#e3141f}
+.s2 h2{position:absolute;top:300px;width:100%;text-align:center;font-weight:500;font-size:40px;line-height:1.25}
+.s2 .watermark{position:absolute;top:470px;right:150px;font-family:Pacifico,cursive;font-size:110px;color:rgba(255,255,255,.9);text-shadow:0 2px 10px rgba(0,0,0,.05)}
+.photo{position:absolute;z-index:2;border-radius:22px;overflow:hidden;box-shadow:0 35px 60px rgba(20,40,70,.35),0 0 0 10px #fff}
+.photo img{width:100%;height:100%;object-fit:cover}
+.s2 .photo{left:330px;top:560px;width:640px;height:480px;transform:rotate(3deg)}
+.s2 .photo2{left:120px;top:830px;width:330px;height:250px;transform:rotate(-6deg);z-index:3}
+.card{position:absolute;left:80px;top:500px;width:340px;padding:40px 30px 36px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-radius:28px;box-shadow:0 20px 40px rgba(20,40,70,.12);z-index:4}
+.card .d{display:flex;gap:8px;margin-bottom:28px}.card .d i{width:12px;height:12px;border-radius:50%;background:#16324f}.card .d i+i{background:#e3141f}
+.feat{display:flex;gap:16px;align-items:center;margin-bottom:24px;font-size:26px;line-height:1.2}
+.feat:last-child{margin-bottom:0}
+.feat svg{flex:0 0 48px;height:48px}
+.feat b{font-weight:800}
+.s2 .logo,.s3 .logo{color:#16324f}
+.s2 .logo{bottom:105px;left:50%;transform:translateX(-50%)}
+.light .handle{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+/* slide 3 */
+.s3 .logo{top:40px;right:45px}
+.s3 h1{position:absolute;top:225px;width:100%;text-align:center;font-weight:800;font-size:76px;line-height:1.05}
+.s3 h2{position:absolute;top:500px;width:100%;text-align:center;font-weight:500;font-size:30px;letter-spacing:1px;line-height:1.35;text-transform:uppercase}
+.s3 .photo{left:190px;top:640px;width:700px;height:440px;transform:rotate(-2deg)}
+.cta{position:absolute;left:50%;top:1150px;transform:translateX(-50%);background:#e3141f;color:#fff;font-size:38px;font-weight:500;padding:24px 40px;border-radius:16px;display:flex;align-items:center;gap:14px;white-space:nowrap;box-shadow:0 14px 30px rgba(227,20,31,.35)}
+.cta b{font-weight:800}
+.cta .ar{width:42px;height:42px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:26px}
+.wa{position:absolute;top:1262px;width:100%;text-align:center;font-size:26px;font-weight:600}
+/* árbol */
+.tree{position:absolute;z-index:2}
+.tree .t{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:solid transparent;border-right:solid transparent;border-bottom:solid #1f6b3a;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}
+.star{position:absolute;color:#ffcf40;text-shadow:0 0 18px rgba(255,210,80,.9);z-index:3}
+.snow{position:absolute;z-index:1;border-radius:50%;background:#fff;opacity:.85}
+</style></head><body>
+
+<!-- ============ SLIDE 1 ============ -->
+<div class="slide s1" id="s1">
+  <div class="grid"></div>
+  <div class="num">25</div>
+  <div class="logo"><img src="../assets/img/logo-TONY.png"></div>
+  <div class="dots"><i></i><i></i><i style="opacity:.3"></i></div>
+  <h1><span class="a">¿QUÉ DESTINO</span><span class="b">ESCONDE EL<br>DÍA DE HOY?</span></h1>
+  <div class="door-wrap">
+    <div class="door"><div class="edge"></div></div>
+    <div class="window">
+      <img src="../assets/img/portfolio/3.jpg">
+      <div class="shade"></div>
+      <div class="lights" id="L1"></div>
+      <div class="orn red" style="width:62px;height:62px;right:70px;top:95px"></div>
+      <div class="orn gold" style="width:42px;height:42px;right:160px;top:70px"></div>
+      <div class="star" style="left:40px;top:70px;font-size:62px">★</div>
+    </div>
+  </div>
+  <div class="gift blur" style="width:300px;height:330px;right:-70px;top:20px;transform:rotate(18deg)"><div class="box"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="bow"></div></div>
+  <div class="gift blur" style="width:330px;height:360px;left:-80px;bottom:-70px;transform:rotate(-14deg)"><div class="box"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="bow"></div></div>
+  <p class="sub">Un <b>favorito</b> entre los viajeros.</p>
+  <div class="handle">@tonyviaja</div>
+</div>
+
+<!-- ============ SLIDE 2 ============ -->
+<div class="slide s2 light" id="s2">
+  <div class="bokeh" style="width:160px;height:160px;left:-30px;top:540px"></div>
+  <div class="bokeh" style="width:110px;height:110px;right:50px;top:330px"></div>
+  <div class="bokeh" style="width:80px;height:80px;left:120px;top:120px"></div>
+  <div class="bokeh" style="width:130px;height:130px;right:-20px;top:1020px"></div>
+  <h1>¿SABÍAS <span>QUE...</span></h1>
+  <h2>Un video aéreo hace que tu negocio<br>se vea como un destino de postal</h2>
+  
+  <div class="photo"><img src="../assets/img/portfolio/5.jpg"></div>
+  <div class="card">
+    <div class="d"><i></i><i></i><i></i></div>
+    <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="#e3141f" stroke-width="2.5" stroke-linecap="round"><rect x="17" y="19" width="14" height="10" rx="3"/><path d="M17 22H8M31 22h9M8 22l-3-4M8 22l3-4M40 22l-3-4M40 22l3-4M5 18h6M37 18h6"/><circle cx="24" cy="34" r="3"/></svg><span><b>Tomas aéreas</b><br>con drone</span></div>
+    <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="#e3141f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="28" height="24" rx="4"/><path d="M33 20l10-6v20l-10-6"/></svg><span><b>Edición y</b><br>postproducción</span></div>
+    <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="#e3141f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h8l3-5h14l3 5h8v22H6z"/><circle cx="24" cy="26" r="7"/></svg><span><b>Fotografía</b><br>profesional</span></div>
+  </div>
+  <div class="orn red" style="width:150px;height:150px;right:40px;top:985px"></div>
+  <div class="orn gold" style="width:80px;height:80px;right:185px;top:1075px"></div>
+  <div class="logo"><img src="../assets/img/logo-TONY.png"></div>
+  <div class="handle">@tonyviaja</div>
+</div>
+
+<!-- ============ SLIDE 3 ============ -->
+<div class="slide s3 light" id="s3">
+  <div class="bokeh" style="width:150px;height:150px;left:40px;top:120px"></div>
+  <div class="bokeh" style="width:110px;height:110px;right:120px;top:560px"></div>
+  <div class="logo"><img src="../assets/img/logo-TONY.png"></div>
+  <h1>¿TU NEGOCIO<br>TAMBIÉN MERECE<br>UN <span>VIDEO ASÍ?</span></h1>
+  <h2>Regálale a tu marca contenido<br>audiovisual que enamora.</h2>
+  <div class="photo"><img src="../assets/img/portfolio/4.jpg"></div>
+  <div class="tree" style="right:20px;top:600px;width:200px;height:440px">
+    <div class="t" style="top:40px;border-left-width:60px;border-right-width:60px;border-bottom-width:110px"></div>
+    <div class="t" style="top:110px;border-left-width:80px;border-right-width:80px;border-bottom-width:140px"></div>
+    <div class="t" style="top:200px;border-left-width:100px;border-right-width:100px;border-bottom-width:170px"></div>
+    <div style="position:absolute;left:88px;top:368px;width:24px;height:50px;background:#6b3e1f"></div>
+  </div>
+  <div class="star" style="right:85px;top:565px;font-size:80px">★</div>
+  <div class="gift" style="width:140px;height:150px;right:150px;top:950px;z-index:4"><div class="box"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="bow"></div></div>
+  <div class="orn red" style="width:110px;height:110px;left:60px;top:990px"></div>
+  <div class="orn gold" style="width:60px;height:60px;left:170px;top:1060px"></div>
+  <div class="cta">SOLICITA TU <b>COTIZACIÓN</b> <span class="ar">→</span></div>
+  <div class="wa">WhatsApp: +51 922 356 980</div>
+  <div class="handle">@tonyviaja</div>
+</div>
+
+<script>
+// guirnalda de luces
+document.querySelectorAll('.lights').forEach(L=>{
+  const w=475,pts=[];let d='M0 20';
+  for(let i=0;i<=8;i++){const x=i*w/8,y=20+Math.sin(i*Math.PI)*0+((i%2)?40:12);pts.push([x,y]);}
+  d='M'+pts.map(p=>p.join(' ')).join(' L');
+  L.innerHTML=`<svg width="${w}" height="90"><path d="${d}" stroke="#3a2a10" stroke-width="2" fill="none"/></svg>`;
+  pts.forEach(([x,y],i)=>{if(i==0||i==8)return;const b=document.createElement('div');b.className='bulb';b.style.left=(x-7)+'px';b.style.top=(y-2)+'px';L.appendChild(b);});
+});
+// nieve sutil en slides claras
+document.querySelectorAll('.light').forEach(s=>{for(let i=0;i<30;i++){const n=document.createElement('div');n.className='snow';const r=3+Math.random()*6;Object.assign(n.style,{width:r+'px',height:r+'px',left:Math.random()*1080+'px',top:Math.random()*1350+'px',opacity:.5+Math.random()*.4});s.appendChild(n);}});
+</script>
+</body></html>
