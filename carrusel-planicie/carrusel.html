@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;font-family:Montserrat,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px}
+.brand{position:absolute;display:flex;flex-direction:column;align-items:center;z-index:6;line-height:1}
+.brand .t{font-weight:900;font-size:46px;letter-spacing:8px}
+.brand .t i{font-style:normal;display:inline-block;width:34px;height:34px;margin:0 2px -2px;background:currentColor;clip-path:polygon(50% 0,100% 45%,85% 45%,85% 100%,15% 100%,15% 45%,0 45%)}
+.brand .s{font-size:17px;font-weight:600;letter-spacing:4px;margin-top:8px;opacity:.85}
+.foot{position:absolute;right:40px;bottom:32px;font-size:28px;font-weight:600;z-index:6}
+.orn{position:absolute;border-radius:50%;z-index:4}
+.orn::before{content:"";position:absolute;left:50%;top:-14%;width:24%;height:16%;transform:translateX(-50%);background:linear-gradient(#e9c46a,#9a7420);border-radius:3px}
+.orn.red{background:radial-gradient(circle at 32% 30%,#fff 0 4%,#ff6b6b 9%,#d0101b 40%,#6b0008 100%)}
+.orn.gold{background:radial-gradient(circle at 32% 30%,#fff 0 4%,#ffe08a 9%,#d4a020 45%,#6b4d05 100%)}
+.gift{position:absolute;z-index:4}
+.gift .box{position:absolute;inset:22% 0 0 0;background:linear-gradient(135deg,#ff4b4b,#b5000f);border-radius:6px}
+.gift .lid{position:absolute;left:-5%;right:-5%;top:14%;height:16%;background:linear-gradient(135deg,#ff6060,#c40012);border-radius:6px}
+.gift .rv{position:absolute;left:44%;width:12%;top:14%;bottom:0;background:linear-gradient(90deg,#b8891c,#ffe08a,#b8891c)}
+.gift .rh{position:absolute;left:0;right:0;top:55%;height:10%;background:linear-gradient(#b8891c,#ffe08a,#b8891c)}
+.gift .bow{position:absolute;left:50%;top:0;width:60%;height:20%;transform:translateX(-50%)}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;bottom:0;width:48%;height:100%;border:10px solid #ffd666;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gift .bow::before{left:0;transform:rotate(-20deg)}.gift .bow::after{right:0;transform:rotate(20deg)}
+.blur{filter:blur(7px)}
+/* S1 */
+.s1{background:radial-gradient(ellipse at 50% 35%,#e3141f 0%,#b80c15 55%,#7e0710 100%);color:#fff}
+.s1 .brand{top:60px;left:50%;transform:translateX(-50%)}
+.s1 h1{position:absolute;top:235px;width:100%;text-align:center;line-height:1.08}
+.s1 h1 .a{font-weight:500;font-size:60px}
+.s1 h1 .b{font-weight:800;font-size:80px;display:block}
+.s1 .dots{position:absolute;left:175px;top:305px}
+.s1 .dots i{display:block;width:13px;height:13px;border-radius:50%;background:#ff4b55;margin-bottom:18px}
+.s1 .wrap{position:absolute;left:345px;top:560px;width:475px;height:520px}
+.s1 .window{position:absolute;inset:0;border-radius:18px;overflow:hidden;box-shadow:inset 0 10px 30px rgba(0,0,0,.6),0 0 0 6px #a50a13;background:#fff6ee}
+.s1 .window svg{position:absolute;inset:0}
+.s1 .door{position:absolute;left:-170px;top:-10px;width:170px;height:560px;background:linear-gradient(90deg,#e9cfcf,#fff3f3 60%,#e8d3d3);border-radius:10px 0 0 10px;transform:skewY(4deg);box-shadow:-18px 20px 40px rgba(0,0,0,.35);z-index:2}
+.s1 .door::after{content:"";position:absolute;left:-28px;top:220px;width:60px;height:120px;border-radius:60px 0 0 60px;background:#f3e1e1}
+.s1 .door .edge{position:absolute;right:-14px;top:0;bottom:0;width:14px;background:#d21420}
+.s1 p.sub{position:absolute;top:1135px;width:100%;text-align:center;font-size:36px}
+.s1 p.sub b{font-weight:800}
+.s1 .foot{color:#fff}
+/* light */
+.light{background:radial-gradient(ellipse at 50% 20%,#fff 0%,#eef1f5 55%,#d9dee6 100%);color:#16324f}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,230,170,.75),rgba(255,230,170,0) 70%)}
+.snow{position:absolute;z-index:1;border-radius:50%;background:#fff}
+.s2 h1{position:absolute;top:150px;width:100%;text-align:center;font-weight:800;font-size:90px}
+h1 span{color:#e3141f}
+.s1 h1 span{color:#fff}
+.s2 h2{position:absolute;top:275px;width:100%;text-align:center;font-weight:500;font-size:40px;line-height:1.25}
+.s2 h2 b{font-weight:800}
+.plan{position:absolute;z-index:2;border-radius:22px;overflow:hidden;box-shadow:0 35px 60px rgba(20,40,70,.3),0 0 0 10px #fff}
+.s2 .plan{left:360px;top:470px;width:640px;height:620px;transform:rotate(2.5deg)}
+.card{position:absolute;left:60px;top:560px;width:380px;padding:38px 30px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:28px;box-shadow:0 20px 40px rgba(20,40,70,.15);z-index:4}
+.card .d{display:flex;gap:8px;margin-bottom:26px}.card .d i{width:12px;height:12px;border-radius:50%;background:#16324f}.card .d i+i{background:#e3141f}
+.feat{display:flex;gap:16px;align-items:center;margin-bottom:24px;font-size:26px;line-height:1.2}
+.feat:last-child{margin-bottom:0}
+.feat svg{flex:0 0 50px;height:50px}
+.feat b{font-weight:800}
+.s2 .brand,.s3 .brand{color:#16324f}
+.s2 .brand{bottom:110px;left:50%;transform:translateX(-50%)}
+.light .foot{color:#16324f}
+/* S3 */
+.s3 .brand{top:45px;right:50px;align-items:flex-end}
+.s3 .brand .t{font-size:36px;letter-spacing:6px}.s3 .brand .t i{width:26px;height:26px}
+.s3 .brand .s{font-size:14px}
+.s3 h1{position:absolute;top:175px;width:100%;text-align:center;font-weight:800;font-size:72px;line-height:1.05}
+.s3 h2{position:absolute;top:425px;width:100%;text-align:center;font-weight:600;font-size:28px;letter-spacing:1px;line-height:1.35;text-transform:uppercase}
+.bono{position:absolute;left:50%;transform:translateX(-50%);top:525px;width:880px;background:#16324f;color:#fff;border-radius:28px;padding:34px 40px 36px;z-index:3;box-shadow:0 30px 50px rgba(20,40,70,.3)}
+.bono .top{display:flex;align-items:center;justify-content:space-between}
+.bono .tag{font-size:26px;font-weight:600;letter-spacing:2px;opacity:.9}
+.bono .amt{font-size:96px;font-weight:900;line-height:1;color:#ffd666}
+.bono .amt small{font-size:44px}
+.bono .plus{font-size:28px;font-weight:600;margin:22px 0 18px;text-align:center}
+.bono .plus b{color:#ffd666}
+.gifts{display:flex;gap:22px;justify-content:center}
+.g{width:250px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:20px;padding:20px 10px 16px;text-align:center;font-size:23px;font-weight:600}
+.g svg{width:110px;height:90px;display:block;margin:0 auto 10px}
+.price{position:absolute;top:1035px;width:100%;text-align:center;font-size:34px;font-weight:500}
+.price b{font-weight:800;color:#e3141f}
+.cta{position:absolute;left:50%;top:1105px;transform:translateX(-50%);background:#e3141f;color:#fff;font-size:38px;font-weight:500;padding:24px 42px;border-radius:16px;display:flex;align-items:center;gap:14px;white-space:nowrap;box-shadow:0 14px 30px rgba(227,20,31,.35);z-index:5}
+.cta b{font-weight:800}
+.cta .ar{width:42px;height:42px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:26px}
+.wa{position:absolute;top:1215px;width:100%;text-align:center;font-size:28px;font-weight:700}
+.legal{position:absolute;bottom:28px;left:40px;font-size:17px;opacity:.7;max-width:640px}
+</style></head><body>
+
+<!-- ============ SLIDE 1 ============ -->
+<div class="slide s1" id="s1">
+  <div class="brand"><div class="t">TERR<i></i>SA</div><div class="s">INMOBILIARIA</div></div>
+  <div class="dots"><i></i><i></i><i style="opacity:.3"></i></div>
+  <h1><span class="a">¿QUÉ REGALO</span><span class="b">ESCONDE ESTA<br>NAVIDAD?</span></h1>
+  <div class="wrap">
+    <div class="door"><div class="edge"></div></div>
+    <div class="window">
+      <svg viewBox="0 0 475 520" width="475" height="520">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#fff3e2"/></linearGradient>
+          <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbf4d"/><stop offset="1" stop-color="#3f8a2e"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="475" height="520" fill="url(#sky)"/>
+        <!-- montañas -->
+        <path d="M0 250 L70 170 L130 215 L210 130 L300 210 L360 160 L475 240 L475 300 L0 300Z" fill="#5f8f6a"/>
+        <path d="M0 275 L90 220 L170 260 L260 200 L350 255 L475 225 L475 320 L0 320Z" fill="#477a52"/>
+        <!-- terreno en perspectiva -->
+        <path d="M0 300 L475 290 L475 520 L0 520Z" fill="url(#grass)"/>
+        <!-- carretera -->
+        <path d="M300 292 L340 292 L475 470 L475 520 L390 520Z" fill="#5b5f66"/>
+        <path d="M320 295 L325 295 L440 520 L430 520Z" fill="#ffd666"/>
+        <!-- lote con cinta (regalo) -->
+        <path d="M60 360 L270 350 L300 470 L30 485Z" fill="#a6d673" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>
+        <path d="M148 356 L170 355 L178 478 L146 480Z" fill="#e3141f"/>
+        <path d="M45 418 L285 408 L290 428 L40 440Z" fill="#e3141f"/>
+        <!-- moño -->
+        <g transform="translate(163 416)">
+          <ellipse cx="-34" cy="-10" rx="38" ry="22" fill="#ff3b45" transform="rotate(-20)" stroke="#9e000a" stroke-width="3"/>
+          <ellipse cx="34" cy="-10" rx="38" ry="22" fill="#ff3b45" transform="rotate(20)" stroke="#9e000a" stroke-width="3"/>
+          <circle r="15" fill="#c40012"/>
+        </g>
+        <!-- estacas -->
+        <g fill="#fff"><rect x="56" y="340" width="6" height="24"/><rect x="266" y="330" width="6" height="24"/><rect x="296" y="450" width="6" height="24"/><rect x="26" y="465" width="6" height="24"/></g>
+        <!-- postes de luz -->
+        <g stroke="#2d3540" stroke-width="5" fill="none"><path d="M330 300 V250 h16"/><path d="M392 360 V290 h20"/><path d="M455 440 V350 h22"/></g>
+        <circle cx="346" cy="252" r="16" fill="url(#glow)"/><circle cx="412" cy="292" r="20" fill="url(#glow)"/><circle cx="476" cy="352" r="24" fill="url(#glow)"/>
+        <!-- guirnalda -->
+        <path d="M0 22 L60 50 L120 22 L180 50 L240 22 L300 50 L360 22 L420 50 L475 22" stroke="#3a2a10" stroke-width="2" fill="none"/>
+        <g fill="#ffe9a8">
+          <circle cx="60" cy="56" r="8"/><circle cx="120" cy="28" r="8"/><circle cx="180" cy="56" r="8"/><circle cx="240" cy="28" r="8"/><circle cx="300" cy="56" r="8"/><circle cx="360" cy="28" r="8"/><circle cx="420" cy="56" r="8"/>
+        </g>
+        <g fill="url(#glow)">
+          <circle cx="60" cy="56" r="22"/><circle cx="120" cy="28" r="22"/><circle cx="180" cy="56" r="22"/><circle cx="240" cy="28" r="22"/><circle cx="300" cy="56" r="22"/><circle cx="360" cy="28" r="22"/><circle cx="420" cy="56" r="22"/>
+        </g>
+        <text x="40" y="140" font-family="Montserrat" font-size="62" fill="#ffcf40">★</text>
+      </svg>
+      <div class="orn red" style="width:58px;height:58px;right:60px;top:95px"></div>
+      <div class="orn gold" style="width:40px;height:40px;right:150px;top:80px"></div>
+    </div>
+  </div>
+  <div class="gift blur" style="width:300px;height:330px;right:-70px;top:20px;transform:rotate(18deg)"><div class="box"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="bow"></div></div>
+  <div class="gift blur" style="width:330px;height:360px;left:-80px;bottom:-70px;transform:rotate(-14deg)"><div class="box"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="bow"></div></div>
+  <p class="sub">Un <b>terreno propio</b> para tu familia.</p>
+  <div class="foot">La Planicie de Aucayacu</div>
+</div>
+
+<!-- ============ SLIDE 2 ============ -->
+<div class="slide s2 light" id="s2">
+  <div class="bokeh" style="width:160px;height:160px;left:-30px;top:470px"></div>
+  <div class="bokeh" style="width:110px;height:110px;right:40px;top:330px"></div>
+  <div class="bokeh" style="width:90px;height:90px;left:120px;top:90px"></div>
+  <h1>¿SABÍAS <span>QUE...</span></h1>
+  <h2>Un terreno barato te puede<br>salir <b>más caro</b> si no tiene servicios</h2>
+  <div class="plan">
+    <svg viewBox="0 0 640 620" width="640" height="620">
+      <rect width="640" height="620" fill="#cfe5b4"/>
+      <!-- carretera central -->
+      <rect x="0" y="0" width="90" height="620" fill="#5b5f66"/>
+      <rect x="42" y="0" width="6" height="620" fill="#ffd666" />
+      <text transform="translate(30 560) rotate(-90)" font-family="Montserrat" font-weight="700" font-size="20" fill="#fff" letter-spacing="3">CARRETERA A TINGO MARÍA</text>
+      <!-- calles -->
+      <g fill="#8a8f98"><rect x="90" y="190" width="550" height="44"/><rect x="90" y="420" width="550" height="44"/><rect x="350" y="0" width="44" height="620"/></g>
+      <g stroke="#fff" stroke-width="3" stroke-dasharray="14 12"><line x1="90" y1="212" x2="640" y2="212"/><line x1="90" y1="442" x2="640" y2="442"/><line x1="372" y1="0" x2="372" y2="620"/></g>
+      <!-- lotes -->
+      <g id="lots" fill="#e9f3dc" stroke="#7aa35a" stroke-width="2"></g>
+      <!-- lote destacado -->
+      <rect x="230" y="250" width="56" height="78" fill="#e3141f" opacity=".9"/>
+      <text x="258" y="296" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#fff">200m²</text>
+      <!-- postes -->
+      <g id="poles"></g>
+      <!-- leyenda -->
+      <rect x="400" y="520" width="225" height="80" rx="14" fill="#fff" opacity=".95"/>
+      <text x="416" y="552" font-family="Montserrat" font-weight="800" font-size="20" fill="#16324f">Lotes de</text>
+      <text x="416" y="582" font-family="Montserrat" font-weight="600" font-size="19" fill="#e3141f">160 · 192 · 200 m²</text>
+    </svg>
+  </div>
+  <div class="card">
+    <div class="d"><i></i><i></i><i></i></div>
+    <div class="feat"><svg viewBox="0 0 50 50" fill="none" stroke="#e3141f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h16l8 8v32H14z"/><path d="M30 4v8h8"/><path d="M20 28l5 5 9-10"/></svg><span><b>Habilitación urbana</b><br>aprobada</span></div>
+    <div class="feat"><svg viewBox="0 0 50 50" fill="none" stroke="#e3141f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46V10h14"/><path d="M14 46h12"/><path d="M30 10l4 8h-8z"/><path d="M30 22v3M24 20l-2 2M36 20l2 2"/></svg><span><b>Postes de luz</b><br>instalados</span></div>
+    <div class="feat"><svg viewBox="0 0 50 50" fill="none" stroke="#e3141f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46L22 4M34 46L28 4"/><path d="M25 10v5M25 22v5M25 34v6"/></svg><span><b>Calles hechas</b><br>y señalizadas</span></div>
+    <div class="feat"><svg viewBox="0 0 50 50" fill="none" stroke="#e3141f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M25 46s-14-14-14-24a14 14 0 0128 0c0 10-14 24-14 24z"/><circle cx="25" cy="22" r="5"/></svg><span><b>A 5 min</b><br>de Aucayacu</span></div>
+  </div>
+  <div class="orn red" style="width:140px;height:140px;right:30px;top:1040px"></div>
+  <div class="orn gold" style="width:76px;height:76px;right:170px;top:1115px"></div>
+  <div class="brand"><div class="t">TERR<i></i>SA</div><div class="s">LA PLANICIE DE AUCAYACU</div></div>
+</div>
+
+<!-- ============ SLIDE 3 ============ -->
+<div class="slide s3 light" id="s3">
+  <div class="bokeh" style="width:150px;height:150px;left:40px;top:90px"></div>
+  <div class="brand"><div class="t">TERR<i></i>SA</div><div class="s">LA PLANICIE DE AUCAYACU</div></div>
+  <h1>¿TU FAMILIA<br>TAMBIÉN MERECE<br>UN <span>LOTE PROPIO?</span></h1>
+  <h2>Separa tu lote este diciembre y llévate</h2>
+  <div class="bono">
+    <div class="top"><div class="tag">BONO DE<br>DESCUENTO</div><div class="amt"><small>S/</small>2,000</div></div>
+    <div class="plus">+ de yapa <b>elige tu regalo</b> 🎁</div>
+    <div class="gifts">
+      <div class="g"><svg viewBox="0 0 110 90"><rect x="22" y="14" width="66" height="70" rx="16" fill="#2b2f36" stroke="#ffd666" stroke-width="3"/><rect x="34" y="26" width="42" height="18" rx="5" fill="#ffd666"/><circle cx="55" cy="62" r="11" fill="none" stroke="#fff" stroke-width="3"/></svg>Freidora de aire</div>
+      <div class="g"><svg viewBox="0 0 110 90"><rect x="18" y="26" width="74" height="44" rx="22" fill="#2b2f36" stroke="#ffd666" stroke-width="3"/><circle cx="40" cy="48" r="12" fill="none" stroke="#fff" stroke-width="3"/><circle cx="70" cy="48" r="12" fill="none" stroke="#fff" stroke-width="3"/></svg>Parlante Bluetooth</div>
+      <div class="g"><svg viewBox="0 0 110 90"><rect x="8" y="10" width="94" height="58" rx="5" fill="#2b2f36" stroke="#ffd666" stroke-width="3"/><rect x="15" y="17" width="80" height="44" fill="#3a8fd9"/><path d="M40 82h30M55 68v14" stroke="#fff" stroke-width="3"/></svg>Televisor de 50"</div>
+    </div>
+  </div>
+  <div class="price">Desde <b>S/5,000</b> de inicial o <b>S/16,000</b> al contado</div>
+  <div class="cta">SEPARA TU <b>LOTE</b> <span class="ar">→</span></div>
+  <div class="wa">WhatsApp: wa.link/r2gl7j</div>
+  <div class="legal">Solo diciembre 2026 o hasta agotar stock. Aplican términos y condiciones.</div>
+  <div class="orn red" style="width:100px;height:100px;left:30px;top:1090px"></div>
+  <div class="orn gold" style="width:56px;height:56px;left:120px;top:1150px"></div>
+  <div class="gift" style="width:130px;height:140px;right:40px;top:1160px"><div class="box"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="bow"></div></div>
+</div>
+
+<script>
+// lotes del plano
+const NS='http://www.w3.org/2000/svg',g=document.getElementById('lots');
+const blocks=[[100,10,240,170],[404,10,226,170],[100,244,240,166],[404,244,226,166],[100,474,240,140],[404,474,226,40]];
+blocks.forEach(([x,y,w,h])=>{const cols=Math.floor(w/56),rows=h>=150?2:1,lw=w/cols,lh=h/rows;
+ for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){const e=document.createElementNS(NS,'rect');Object.entries({x:x+c*lw+2,y:y+r*lh+2,width:lw-4,height:lh-4}).forEach(([k,v])=>e.setAttribute(k,v));g.appendChild(e);}});
+const p=document.getElementById('poles');
+[[110,186],[230,186],[330,186],[420,186],[540,186],[110,416],[230,416],[330,416],[420,416],[540,416]].forEach(([x,y])=>{
+ p.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="12" fill="#ffe08a" opacity=".55"/><circle cx="${x}" cy="${y}" r="5" fill="#ffb800"/>`);});
+document.querySelectorAll('.light').forEach(s=>{for(let i=0;i<28;i++){const n=document.createElement('div');n.className='snow';const r=3+Math.random()*6;Object.assign(n.style,{width:r+'px',height:r+'px',left:Math.random()*1080+'px',top:Math.random()*1350+'px',opacity:.4+Math.random()*.4});s.prepend(n);}});
+</script>
+</body></html>
